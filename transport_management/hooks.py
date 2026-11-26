@@ -30,6 +30,7 @@ website_route_rules = [
 ]
 
 doc_events = {
+	"Vehicle No": {"on_update": "transport_management.services.vehicle_bridge.sync_vehicle"},
 	"Vehicle": {
 		"validate": "transport_management.events.validate_documents_table",
 		"after_insert": "transport_management.events.vehicle_after_insert",
@@ -59,6 +60,7 @@ scheduler_events = {
 		"transport_management.scheduler.jobs.refresh_vehicle_statuses",
 	],
 	"daily": [
+		"transport_management.services.transporter_notices.send_transporter_document_digest",
 		"transport_management.scheduler.jobs.send_document_reminders",
 		"transport_management.scheduler.jobs.purge_old_locations",
 	],

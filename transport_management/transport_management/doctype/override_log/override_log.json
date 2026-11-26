@@ -35,7 +35,7 @@
    "fieldname": "override_type",
    "fieldtype": "Select",
    "label": "Override Type",
-   "options": "Assignment\nExpense Limit\nAdvance Limit\nOther",
+   "options": "Assignment\nExpense Limit\nAdvance Limit\nOther\nSettings Bypass",
    "default": "Assignment",
    "in_list_view": 1
   },

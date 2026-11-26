@@ -1,0 +1,33 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="container my-4">
+	<h2>{{ _("Transporter Portal") }}</h2>
+	{% if not transporters %}
+		<p class="text-muted">{{ _("Your user is not linked to any transporter. Ask the mill to add you under Supplier > Portal Users.") }}</p>
+	{% else %}
+	<p class="text-muted">{{ transporters | join(", ") }}</p>
+
+	<h4 class="mt-4">{{ _("Recent Trips & Freight") }}</h4>
+	<div class="table-responsive"><table class="table table-sm">
+		<thead><tr>
+			<th>{{ _("Landed Cost") }}</th><th>{{ _("Date") }}</th><th>{{ _("Type") }}</th><th>{{ _("Vehicle") }}</th>
+			<th class="text-right">{{ _("Shortage (Kg)") }}</th><th class="text-right">{{ _("Freight") }}</th>
+			<th class="text-right">{{ _("Final Payable") }}</th><th>{{ _("Status") }}</th>
+		</tr></thead>
+		<tbody>
+		{% for t in trips %}
+		<tr><td>{{ t.name }}</td><td>{{ frappe.format_date(t.creation) }}</td><td>{{ t.type }}</td><td>{{ t.vehicle_no }}</td>
+			<td class="text-right">{{ t.net_shortage }}</td><td class="text-right">{{ frappe.utils.fmt_money(t.freight_amount) }}</td>
+			<td class="text-right">{{ frappe.utils.fmt_money(t.final_amount) }}</td><td>{{ t.status }}</td></tr>
+		{% else %}<tr><td colspan="8" class="text-muted">{{ _("No trips yet.") }}</td></tr>{% endfor %}
+		</tbody></table></div>
+
+	<h4 class="mt-4">{{ _("Documents Expiring or Expired (30 days)") }}</h4>
+	<ul>
+	{% for d in documents %}
+		<li>{{ d.kind }} {{ d.name }} - {{ d.document_type }}: {{ frappe.format_date(d.expiry_date) }}</li>
+	{% else %}<li class="text-muted">{{ _("None") }}</li>{% endfor %}
+	</ul>
+	{% endif %}
+</div>
+{% endblock %}
